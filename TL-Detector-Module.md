@@ -42,9 +42,28 @@ To make sure the object_detection dependency is stable and working run
 ```
 make test
 ```
+### Dataset
+
+LINK: https://hci.iwr.uni-heidelberg.de/node/6132
+
+### Create TF Record
+
+1) Place all images under data/steven/bosch/rgb/test and data/steven/bosch/rgb/train
+2) Ensure that the test.yaml and train.yaml have relative paths not online absolute paths - test.yaml relative path should be in repo
+3) Modify the flags in file under /tools named create_bosch_test_tf_record: Path to input YAML, Path to Input Data images, Path to output TFRecord
+
+### Train Network
+
+1) Modify config file in config/bosch/faster_rcnn_resnet50_final.config: change fine tune point to latest up to date model which can be found in link: https://drive.google.com/open?id=1k6H2d2mhPi_evr2L1C9mZt4DlJTT4vwA, train tf record w/ labels, eval tf record w/ labels, 
+
+### Export Frozen Inference Graph
+CMD: python export_inference_graph.py --input_type image_tensor --pipeline_config_path /home/steven/tld/me640tld/tls_detection/config/bosch/faster_rcnn_resnet50_final.config --trained_checkpoint_prefix /data/steven/trainingMar19_1703/model.ckpt-91000 --output_directory ../infer
+
+### Apply on System Integration Code
+1) Use code in folder tl_detector to use exported frozen inference graph on system integration code
+
 
 ### Project Structure
-
  * `object_detection/` contains a fork from Google's Object Detection API [**538f89c**]
  * `slim/` contains models from the Tensorflow models project
  * `data/` contains any datasets related to sign and traffic light detection
